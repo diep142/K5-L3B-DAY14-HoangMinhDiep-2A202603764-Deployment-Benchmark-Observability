@@ -29,6 +29,9 @@ ENV PATH=/home/agent/.local/bin:$PATH
 ENV PYTHONPATH=/app
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
+# Fix: package cài bằng `pip install --user` nằm ở /home/agent/.local, nhưng HOME của user
+# agent là /app (useradd -d /app) → Python không thấy uvicorn. Chỉ rõ user base (giống Part 5).
+ENV PYTHONUSERBASE=/home/agent/.local
 
 EXPOSE 8000
 
